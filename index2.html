@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي | عام 2027 سعيد ✨</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط Google العربية الأنيقة: Cairo و Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-burgundy: #1a060e;
+            --bg-deep: #2d0a1a;
+            --gold-soft: #f3d299;
+            --gold-main: #d4af37;
+            --rose-soft: #f9a8d4;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top center, #3b0d21 0%, #1d0611 55%, #0f0309 100%);
+            color: #fdf2f8;
+            overflow-x: hidden;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية القلوب والنجوم العائمة */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* تأثير الزجاج الفاخر Glassmorphism */
+        .glass-card {
+            background: rgba(58, 13, 32, 0.48);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(243, 210, 153, 0.22);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff1d0 0%, #f3d299 35%, #d4af37 70%, #fae3b4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #f3d299 0%, #d4af37 100%);
+            color: #2b0917;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.55);
+        }
+
+        .gold-btn:active {
+            transform: translateY(0);
+        }
+
+        .rose-btn {
+            background: linear-gradient(135deg, #f472b6 0%, #be185d 100%);
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .rose-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 26px rgba(244, 114, 182, 0.55);
+        }
+
+        /* =========================================
+           تصميم الظرف السري التفاعلي
+        ========================================= */
+        .envelope-container {
+            perspective: 1000px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            background: linear-gradient(145deg, #4a1228 0%, #2d0a18 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(243, 210, 153, 0.35);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-4px);
+        }
+
+        /* الغطاء العلوي للظرف */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #5d1833 0%, #3a0e20 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 56%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 4;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            border-top: 1px solid rgba(243, 210, 153, 0.4);
+        }
+
+        /* جسم الظرف الأمامي */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(89, 21, 47, 0.95) 0%, rgba(45, 9, 24, 0.98) 100%);
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            z-index: 3;
+            border-radius: 16px;
+            border-bottom: 1px solid rgba(243, 210, 153, 0.25);
+        }
+
+        /* ختم القلب الذهبي */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%);
+            width: 68px;
+            height: 68px;
+            background: radial-gradient(circle at 30% 30%, #ffe6b3 0%, #d4af37 55%, #8c6a12 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.45s ease;
+            border: 2px solid #fff3d1;
+        }
+
+        .wax-seal i {
+            color: #4a1023;
+            font-size: 26px;
+        }
+
+        /* حالة فتح الظرف */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -40%) scale(0.4);
+            pointer-events: none;
+        }
+
+        /* ورقة الرسالة */
+        .letter-paper {
+            background: linear-gradient(180deg, #fffaf5 0%, #fdf2f8 100%);
+            color: #3d1122;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #be185d;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* تأثير نبض لطيف للقلب */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .heart-pulse {
+            animation: softPulse 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-400 selection:text-rose-950">
+
+    <!-- كانفاس القلوب والنجوم والاحتفالات -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- إشعار عائم Toast (بديل عن alert) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#2d0a1a]/95 text-[#f3d299] border border-[#f3d299]/50 px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+        <i id="toastIcon" class="fa-solid fa-heart text-pink-400"></i>
+        <span id="toastMsg" class="font-semibold text-sm sm:text-base">رسالة</span>
+    </div>
+
+    <!-- نافذة تعديل الرسالة واسمها -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#f3d299]/40">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-bold gold-gradient-text flex items-center gap-2">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    تخصيص الرسالة
+                </h3>
+                <button id="closeModalBtn" class="text-pink-200 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="partnerNameInput" class="block text-sm text-[#f3d299] font-semibold mb-1.5">اسم حبيبتك (أو لقبها الحلو)</label>
+                    <input id="partnerNameInput" type="text" placeholder="مثال: يا قلبي / مريم" class="w-full bg-[#1a060e]/80 border border-[#f3d299]/30 focus:border-pink-400 rounded-xl px-4 py-2.5 text-white outline-none transition">
+                </div>
+                <div>
+                    <label for="letterTextInput" class="block text-sm text-[#f3d299] font-semibold mb-1.5">نص الرسالة الرومانسية</label>
+                    <textarea id="letterTextInput" rows="6" class="w-full bg-[#1a060e]/80 border border-[#f3d299]/30 focus:border-pink-400 rounded-xl px-4 py-2.5 text-white outline-none transition resize-none leading-relaxed"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button id="saveSettingsBtn" class="gold-btn flex-1 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        حفظ التعديلات
+                    </button>
+                    <button id="resetSettingsBtn" class="bg-white/10 hover:bg-white/20 text-pink-100 px-4 py-2.5 rounded-xl font-semibold transition">
+                        استعادة الافتراضي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper min-h-screen flex flex-col">
+
+        <!-- الشريط العلوي -->
+        <header class="w-full max-w-6xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+            <div class="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-sm font-bold text-[#f3d299]">
+                <i class="fa-solid fa-heart text-pink-400 heart-pulse"></i>
+                <span>هدية خاصة جداً • 2027</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- زر تشغيل/إيقاف موسيقى البيانو الهادئة -->
+                <button id="musicToggleBtn" class="glass-card hover:bg-pink-500/20 px-4 py-2 rounded-full text-sm font-semibold text-pink-100 flex items-center gap-2 transition">
+                    <i id="musicIcon" class="fa-solid fa-music text-[#f3d299]"></i>
+                    <span id="musicText" class="hidden sm:inline">تشغيل الموسيقى</span>
+                </button>
+                <!-- زر تخصيص/تعديل الرسالة -->
+                <button id="openEditBtn" class="glass-card hover:bg-white/10 w-10 h-10 rounded-full text-[#f3d299] flex items-center justify-center transition" title="تعديل اسمها أو نص الرسالة">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 1. قسم البداية (Hero Section) -->
+        <section class="max-w-5xl mx-auto px-4 py-10 sm:py-16 text-center w-full">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-300/30 text-pink-200 text-xs sm:text-sm font-semibold mb-5">
+                <i class="fa-solid fa-sparkles text-[#f3d299]"></i>
+                <span>مفاجأة رأس السنة الجديدة</span>
+            </div>
+
+            <h1 class="font-amiri text-4xl sm:text-6xl md:text-7xl font-bold gold-gradient-text leading-tight mb-4">
+                كل عام وأنتِ أجمل أقداري، <span id="heroName">يا حبيبتي</span>
+            </h1>
+
+            <p class="text-pink-100/85 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                سنة جديدة بتبدأ مع بعض... عملتلك المكان الصغير ده عشان يكون ذكرى دافية تحكي لك قد إيه وجودك في حياتي هو أحلى هدية.
+            </p>
+
+            <!-- العداد التنازلي لعام 2027 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto mb-8">
+                <div class="glass-card rounded-2xl p-4 sm:p-6">
+                    <div id="days" class="text-4xl sm:text-5xl font-black gold-gradient-text tabular-nums">00</div>
+                    <div class="text-pink-200/80 text-sm font-semibold mt-1">أيام</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6">
+                    <div id="hours" class="text-4xl sm:text-5xl font-black gold-gradient-text tabular-nums">00</div>
+                    <div class="text-pink-200/80 text-sm font-semibold mt-1">ساعات</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6">
+                    <div id="minutes" class="text-4xl sm:text-5xl font-black gold-gradient-text tabular-nums">00</div>
+                    <div class="text-pink-200/80 text-sm font-semibold mt-1">دقائق</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6">
+                    <div id="seconds" class="text-4xl sm:text-5xl font-black gold-gradient-text tabular-nums">00</div>
+                    <div class="text-pink-200/80 text-sm font-semibold mt-1">ثواني</div>
+                </div>
+            </div>
+
+            <a href="#letter-section" class="gold-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-extrabold text-base sm:text-lg">
+                <span>افتحي هديتك</span>
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </section>
+
+        <!-- 2. قسم الظرف السري (Interactive Love Letter) -->
+        <section id="letter-section" class="max-w-4xl mx-auto px-4 py-12 w-full">
+            <div class="text-center mb-10">
+                <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-gradient-text mb-2">الظرف السري</h2>
+                <p class="text-pink-200/80 text-sm sm:text-base">اضغطي على ختم القلب الذهبي لفتح رسالتي الخاصة لكِ</p>
+            </div>
+
+            <!-- الظرف المغلق / المفتوح -->
+            <div id="envelopeWrapper" class="envelope-container">
+                <div id="envelope" class="envelope" role="button" aria-label="اضغطي لفتح الظرف">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="wax-seal heart-pulse">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="absolute bottom-4 inset-x-0 text-center z-4 text-[#f3d299]/90 text-sm font-semibold pointer-events-none">
+                        إلى <span id="envelopeRecipient">حبيبتي</span> 💌
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرسالة التي تخرج بعد فتح الظرف -->
+            <div id="letterCard" class="hidden max-w-2xl mx-auto mt-8 letter-paper rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-rose-200 pb-3 mb-5">
+                    <span class="font-amiri text-xl sm:text-2xl font-bold text-rose-900" id="letterHeader">حبيبتي الغالية،</span>
+                    <span class="text-xs sm:text-sm text-rose-700/80 font-semibold">ليلة رأس السنة 2027</span>
+                </div>
+
+                <p id="typedLetter" class="font-amiri text-xl sm:text-2xl leading-loose text-rose-950 min-h-[160px] typing-cursor whitespace-pre-line"></p>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-4 border-t border-rose-200">
+                    <span class="font-amiri text-lg font-bold text-rose-800">بحبك دايماً وأبداً ❤️</span>
+                    <div class="flex gap-2">
+                        <button id="replayLetterBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            إعادة القراءة
+                        </button>
+                        <button id="editFromLetterBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i>
+                            تعديل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم "ليه بحبك" (Reasons Card / Love Jar) -->
+        <section class="max-w-4xl mx-auto px-4 py-12 w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-pink-500/20 border border-pink-300/30 flex items-center justify-center text-pink-300 text-3xl mb-4">
+                    <i class="fa-solid fa-jar-wheat hidden"></i>
+                    <i class="fa-solid fa-heart-circle-plus"></i>
+                </div>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold gold-gradient-text mb-2">ليه بحبك؟</h2>
+                <p class="text-pink-200/80 text-sm sm:text-base mb-8">كل ما تضغطي على الزرار، هقولك سبب جديد بيخليني أحبك أكتر</p>
+
+                <!-- بطاقة السبب الحالي -->
+                <div id="reasonCard" class="bg-[#1a060e]/70 border border-[#f3d299]/35 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-7 min-h-[130px] flex flex-col items-center justify-center transition-all duration-300">
+                    <span id="reasonCounter" class="text-xs text-[#f3d299]/80 font-bold mb-2">سبب رقم #1</span>
+                    <p id="reasonText" class="font-amiri text-2xl sm:text-3xl text-white leading-relaxed">
+                        عشان ضحكتك بتخلي أي يوم صعب يعدّي كأنه ولا حاجة.
+                    </p>
+                </div>
+
+                <button id="nextReasonBtn" class="rose-btn text-white font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 text-base">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>اسحبي سبب جديد</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. قسم وعد السنة الجديدة 2027 -->
+        <section class="max-w-4xl mx-auto px-4 py-12 w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="text-center mb-7">
+                    <div class="text-4xl mb-2">🥂✨</div>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold gold-gradient-text mb-2">وعدنا وأمنياتنا لعام 2027</h2>
+                    <p class="text-pink-200/80 text-sm sm:text-base">اكتبي هنا أمنية أو وعد أو رسالة تفتكريها أول ما تشوفي الموقع تاني</p>
+                </div>
+
+                <form id="promiseForm" class="space-y-4">
+                    <textarea id="promiseInput" rows="4" placeholder="مثال: نفسي نسافر سوا المكان اللي بنحلم بيه، ونفضل دايماً سند لبعض..." class="w-full bg-[#1a060e]/75 border border-[#f3d299]/30 focus:border-pink-400 rounded-2xl p-4 text-white placeholder-pink-200/40 outline-none transition resize-none leading-relaxed"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span id="promiseSavedAt" class="text-xs text-[#f3d299]/80"></span>
+                        <button type="submit" class="gold-btn font-bold px-7 py-3 rounded-xl inline-flex items-center gap-2">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>احفظي أمنيتنا</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- التذييل -->
+        <footer class="text-center py-8 px-4 text-pink-200/60 text-sm mt-auto">
+            صُنع بكل حب عشانك <i class="fa-solid fa-heart text-pink-400 mx-1"></i> — سنة <span class="text-[#f3d299] font-bold">2027</span> سعيدة علينا سوا
+        </footer>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. الإشعارات الأنيقة (Toast بدلاً من alert)
+        ========================================================= */
+        let toastTimer;
+        function showToast(msg, icon = 'fa-solid fa-heart text-pink-400') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = icon;
+
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        /* =========================================================
+           2. خلفية القلوب والنجوم العائمة + انفجار القلوب (Confetti)
+        ========================================================= */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const ctx = bgCanvas.getContext('2d');
+        let w = bgCanvas.width = window.innerWidth;
+        let h = bgCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            w = bgCanvas.width = window.innerWidth;
+            h = bgCanvas.height = window.innerHeight;
+        });
+
+        // نجوم وقلوب خفيفة في الخلفية
+        const floaters = Array.from({ length: 42 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: Math.random() * 8 + 4,
+            speedY: Math.random() * 0.45 + 0.15,
+            speedX: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.45 + 0.15,
+            type: Math.random() > 0.45 ? 'heart' : 'star'
+        }));
+
+        // قلوب متطايرة عند الضغط على الأزرار
+        const burstHearts = [];
+
+        function drawHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function spawnHeartBurst(originX = w / 2, originY = h / 2, count = 28) {
+            const palette = ['#f472b6', '#fb7185', '#f3d299', '#fda4af', '#d4af37'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                burstHearts.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.5,
+                    size: Math.random() * 14 + 10,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012
+                });
+            }
+        }
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, w, h);
+
+            floaters.forEach(p => {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+                if (p.y < -20) {
+                    p.y = h + 20;
+                    p.x = Math.random() * w;
+                }
+                if (p.type === 'heart') {
+                    drawHeart(p.x, p.y, p.size * 1.4, '#f9a8d4', p.alpha);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = '#f3d299';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * 0.28, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                const bh = burstHearts[i];
+                bh.x += bh.vx;
+                bh.y += bh.vy;
+                bh.vy += 0.12;
+                bh.alpha -= bh.decay;
+                drawHeart(bh.x, bh.y, bh.size, bh.color, Math.max(0, bh.alpha));
+                if (bh.alpha <= 0) burstHearts.splice(i, 1);
+            }
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        /* =========================================================
+           3. موسيقى بيانو رومانسية هادئة (Web Audio API - بدون روابط خارجية)
+        ========================================================= */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyInterval = null;
+        let noteIndex = 0;
+
+        // نغمات هادئة ورومانسية (ترددات هرتز)
+        const romanticNotes = [
+            261.63, 329.63, 392.00, 493.88, // Cmaj7
+            220.00, 261.63, 329.63, 392.00, // Am7
+            174.61, 220.00, 261.63, 329.63, // Fmaj7
+            196.00, 246.94, 293.66, 392.00  // G
+        ];
+
+        function playPianoNote(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 2.0);
+        }
+
+        document.getElementById('musicToggleBtn').addEventListener('click', () => {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlayingMusic = !isPlayingMusic;
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (isPlayingMusic) {
+                icon.className = 'fa-solid fa-pause text-[#f3d299]';
+                text.textContent = 'إيقاف الموسيقى';
+                playPianoNote(romanticNotes[noteIndex % romanticNotes.length]);
+                noteIndex++;
+                melodyInterval = setInterval(() => {
+                    playPianoNote(romanticNotes[noteIndex % romanticNotes.length]);
+                    noteIndex++;
+                }, 650);
+                showToast('استمتعي بالموسيقى الهادئة 🎹', 'fa-solid fa-music text-[#f3d299]');
+            } else {
+                clearInterval(melodyInterval);
+                icon.className = 'fa-solid fa-music text-[#f3d299]';
+                text.textContent = 'تشغيل الموسيقى';
+                showToast('تم إيقاف الموسيقى', 'fa-solid fa-volume-xmark text-pink-300');
+            }
+        });
+
+        /* =========================================================
+           4. العداد التنازلي لعام 2027 (1 يناير 2027)
+        ========================================================= */
+        const targetTime = new Date('January 1, 2027 00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = Math.max(0, targetTime - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        /* =========================================================
+           5. الظرف السري وتأثير الآلة الكاتبة + التخصيص
+        ========================================================= */
+        const DEFAULT_NAME = 'يا حبيبتي';
+        const DEFAULT_LETTER = `كل سنة وإنتِ طيبة وبخير وسعادة يا أغلى ما عندي.
+سنة كاملة عدت وإنتِ جنبي، وسنة جديدة 2027 بتبدأ وإنتِ لسه أجمل حاجة حصلتلي في الدنيا.
+شكراً على كل ضحكة، كل لحظة دفا، وكل دعم من غير ما أطلب.
+بوعدك إني في 2027 هفضل أحبك أكتر من امبارح، وأكون دايماً سبب فرحتك وسندك في كل خطوة.`;
+
+        const SETTINGS_KEY = 'love_2027_settings';
+        let settings = { name: DEFAULT_NAME, letter: DEFAULT_LETTER };
+        try {
+            const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+            if (saved && saved.name && saved.letter) settings = saved;
+        } catch (e) {}
+
+        function applySettings() {
+            document.getElementById('heroName').textContent = settings.name;
+            document.getElementById('envelopeRecipient').textContent = settings.name.replace(/^يا\s+/, '');
+            document.getElementById('letterHeader').textContent = `${settings.name} الغالية،`;
+        }
+
+        let typewriterTimer;
+        function startTypewriter() {
+            clearInterval(typewriterTimer);
+            const target = document.getElementById('typedLetter');
+            target.textContent = '';
+            let i = 0;
+            const text = settings.letter;
+            typewriterTimer = setInterval(() => {
+                if (i < text.length) {
+                    target.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typewriterTimer);
+                }
+            }, 38);
+        }
+
+        const envelope = document.getElementById('envelope');
+        const letterCard = document.getElementById('letterCard');
+
+        envelope.addEventListener('click', (e) => {
+            if (!envelope.classList.contains('open')) {
+                envelope.classList.add('open');
+                spawnHeartBurst(e.clientX || w / 2, e.clientY || h / 2, 32);
+                setTimeout(() => {
+                    letterCard.classList.remove('hidden');
+                    letterCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    startTypewriter();
+                }, 450);
+            } else {
+                envelope.classList.remove('open');
+                letterCard.classList.add('hidden');
+                clearInterval(typewriterTimer);
+            }
+        });
+
+        document.getElementById('replayLetterBtn').addEventListener('click', () => {
+            startTypewriter();
+            spawnHeartBurst(w / 2, h / 2, 18);
+        });
+
+        // نافذة التعديل
+        const editModal = document.getElementById('editModal');
+        const openModal = () => {
+            document.getElementById('partnerNameInput').value = settings.name;
+            document.getElementById('letterTextInput').value = settings.letter;
+            editModal.classList.remove('hidden');
+            editModal.classList.add('flex');
+        };
+        const closeModal = () => {
+            editModal.classList.add('hidden');
+            editModal.classList.remove('flex');
+        };
+
+        document.getElementById('openEditBtn').addEventListener('click', openModal);
+        document.getElementById('editFromLetterBtn').addEventListener('click', openModal);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+            const newName = document.getElementById('partnerNameInput').value.trim() || DEFAULT_NAME;
+            const newLetter = document.getElementById('letterTextInput').value.trim() || DEFAULT_LETTER;
+            settings = { name: newName, letter: newLetter };
+            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+            applySettings();
+            if (!letterCard.classList.contains('hidden')) startTypewriter();
+            closeModal();
+            showToast('تم حفظ رسالتك الخاصة بنجاح! 💌');
+        });
+
+        document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+            settings = { name: DEFAULT_NAME, letter: DEFAULT_LETTER };
+            try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+            applySettings();
+            document.getElementById('partnerNameInput').value = settings.name;
+            document.getElementById('letterTextInput').value = settings.letter;
+            showToast('تمت استعادة النص الافتراضي');
+        });
+
+        /* =========================================================
+           6. أسباب "ليه بحبك" (Love Jar)
+        ========================================================= */
+        const reasons = [
+            "عشان ضحكتك بتخلي أي يوم صعب يعدّي كأنه ولا حاجة.",
+            "عشان إنتِ الشخص الوحيد اللي بحب أحكيله تفاصيل يومي التافهة قبل الكبيرة.",
+            "عشان قلبك الطيب وحنيتك اللي بتبان في أصغر تصرفاتك.",
+            "عشان وجودك جنبي بيحسسني بأمان ما حستوش مع أي حد تاني.",
+            "عشان إنتِ بتدعميني وتصدقيني حتى لما الدنيا كلها تتعقد.",
+            "عشان كل مكان بنروحه سوا بيبقى ليه طعم تاني وذكرى حلوة.",
+            "عشان إنتِ أجمل صُدفة وأحلى قرار أخدته في حياتي.",
+            "عشان نظرة عينيك بتفهمني من قبل ما أتكلم حرف واحد."
+        ];
+        let currentReasonIdx = 0;
+
+        document.getElementById('nextReasonBtn').addEventListener('click', (e) => {
+            currentReasonIdx = (currentReasonIdx + 1) % reasons.length;
+            const card = document.getElementById('reasonCard');
+            card.style.transform = 'scale(0.96)';
+            card.style.opacity = '0.5';
+
+            setTimeout(() => {
+                document.getElementById('reasonCounter').textContent = `سبب رقم #${currentReasonIdx + 1}`;
+                document.getElementById('reasonText').textContent = reasons[currentReasonIdx];
+                card.style.transform = 'scale(1)';
+                card.style.opacity = '1';
+            }, 180);
+
+            spawnHeartBurst(e.clientX || w / 2, e.clientY || h / 2, 22);
+        });
+
+        /* =========================================================
+           7. صندوق وعد السنة الجديدة 2027
+        ========================================================= */
+        const PROMISE_KEY = 'love_2027_promise';
+        const promiseInput = document.getElementById('promiseInput');
+        const promiseSavedAt = document.getElementById('promiseSavedAt');
+
+        try {
+            const savedPromise = JSON.parse(localStorage.getItem(PROMISE_KEY));
+            if (savedPromise && savedPromise.text) {
+                promiseInput.value = savedPromise.text;
+                promiseSavedAt.textContent = `آخر حفظ: ${savedPromise.date}`;
+            }
+        } catch (e) {}
+
+        document.getElementById('promiseForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = promiseInput.value.trim();
+            if (!text) {
+                showToast('اكتبي أمنيتك الأول يا قلبي ❤️', 'fa-solid fa-pen text-[#f3d299]');
+                return;
+            }
+            const dateStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            try {
+                localStorage.setItem(PROMISE_KEY, JSON.stringify({ text, date: dateStr }));
+            } catch (e) {}
+            promiseSavedAt.textContent = `آخر حفظ: ${dateStr}`;
+            spawnHeartBurst(w / 2, h / 2, 30);
+            showToast('تم حفظ وعدنا وأمنيتنا لعام 2027! ✨');
+        });
+
+        /* =========================================================
+           تشغيل الصفحة
+        ========================================================= */
+        window.onload = function() {
+            applySettings();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            animateBackground();
+        };
+    </script>
+</body>
+</html>
