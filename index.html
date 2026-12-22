@@ -275,10 +275,6 @@
                     <i id="musicIcon" class="fa-solid fa-music text-[#f3d299]"></i>
                     <span id="musicText" class="hidden sm:inline">تشغيل الموسيقى</span>
                 </button>
-                <!-- زر تخصيص/تعديل الرسالة -->
-                <button id="openEditBtn" class="glass-card hover:bg-white/10 w-10 h-10 rounded-full text-[#f3d299] flex items-center justify-center transition" title="تعديل اسمها أو نص الرسالة">
-                    <i class="fa-solid fa-gear"></i>
-                </button>
             </div>
         </header>
 
@@ -359,10 +355,6 @@
                         <button id="replayLetterBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition flex items-center gap-1.5">
                             <i class="fa-solid fa-rotate-right"></i>
                             إعادة القراءة
-                        </button>
-                        <button id="editFromLetterBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-pen"></i>
-                            تعديل
                         </button>
                     </div>
                 </div>
@@ -689,42 +681,7 @@
             spawnHeartBurst(w / 2, h / 2, 18);
         });
 
-        // نافذة التعديل
-        const editModal = document.getElementById('editModal');
-        const openModal = () => {
-            document.getElementById('partnerNameInput').value = settings.name;
-            document.getElementById('letterTextInput').value = settings.letter;
-            editModal.classList.remove('hidden');
-            editModal.classList.add('flex');
-        };
-        const closeModal = () => {
-            editModal.classList.add('hidden');
-            editModal.classList.remove('flex');
-        };
-
-        document.getElementById('openEditBtn').addEventListener('click', openModal);
-        document.getElementById('editFromLetterBtn').addEventListener('click', openModal);
-        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-
-        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-            const newName = document.getElementById('partnerNameInput').value.trim() || DEFAULT_NAME;
-            const newLetter = document.getElementById('letterTextInput').value.trim() || DEFAULT_LETTER;
-            settings = { name: newName, letter: newLetter };
-            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
-            applySettings();
-            if (!letterCard.classList.contains('hidden')) startTypewriter();
-            closeModal();
-            showToast('تم حفظ رسالتك الخاصة بنجاح! 💌');
-        });
-
-        document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-            settings = { name: DEFAULT_NAME, letter: DEFAULT_LETTER };
-            try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
-            applySettings();
-            document.getElementById('partnerNameInput').value = settings.name;
-            document.getElementById('letterTextInput').value = settings.letter;
-            showToast('تمت استعادة النص الافتراضي');
-        });
+        
 
         /* =========================================================
            6. أسباب "ليه بحبك" (Love Jar)
